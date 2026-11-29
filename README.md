@@ -1,6 +1,6 @@
 # Flisk launch template
 
-A small, free web tool you can put on Product Hunt this week: **one service, no database, no API keys**, with the
+A small, free web tool you can put on Product Hunt this week. It is **one service, no database, no API keys**, with the
 SEO, icons and launch kit already done. Built and run locally with [Flisk](https://github.com/flisk-sh/flisk), hosted
 for free on Render.
 
