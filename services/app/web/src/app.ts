@@ -9,7 +9,7 @@ import {
 	RateLimiter,
 	securityHeaders,
 } from "./guard";
-import { handleMcp } from "./mcp";
+import { handleMcp, serverCard } from "./mcp";
 import { aboutPage, badge, homePage, notFoundPage, resultPage } from "./pages";
 import {
 	ICONS,
@@ -155,6 +155,11 @@ export function createApp(options: AppOptions = {}) {
 			"content-type": "application/manifest+json",
 		}),
 	);
+	for (const path of [
+		"/.well-known/mcp-server-card.json",
+		"/.well-known/mcp/server-card.json",
+	])
+		app.get(path, (c) => c.json(serverCard(baseOf(c))));
 	app.get("/.well-known/security.txt", (c) => c.text(securityTxt(baseOf(c))));
 	// The how-it-works clip (scripts/video.ts). Safari plays a video only from a server that answers byte ranges.
 	for (const [name, file] of Object.entries(VIDEO)) {

@@ -58,6 +58,25 @@ const TOOLS: Tool[] = [
 	},
 ];
 
+/** The MCP Server Card, so an agent can find /mcp from /.well-known. The tools come from TOOLS, so it cannot list one the server lacks. */
+export function serverCard(origin: string) {
+	return {
+		$schema:
+			"https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+		name: `sh.flisk/${SITE.name.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`,
+		title: SITE.name,
+		description: SITE.tagline,
+		version: "1.0.0",
+		websiteUrl: `${origin}/`,
+		remotes: [{ type: "streamable-http", url: `${origin}/mcp` }],
+		tools: TOOLS.map(({ definition: d }) => ({
+			name: d.name,
+			description: d.description,
+			annotations: d.annotations,
+		})),
+	};
+}
+
 interface JsonRpcRequest {
 	jsonrpc?: string;
 	id?: string | number | null;

@@ -10,6 +10,31 @@ const rpc = (a: ReturnType<typeof createApp>, body: unknown) =>
 		body: JSON.stringify(body),
 	});
 
+describe("mcp server card", () => {
+	it("is served at both well-known paths and lists the tools the server has", async () => {
+		const listed = (await (
+			await rpc(app, { jsonrpc: "2.0", id: 1, method: "tools/list" })
+		).json()) as {
+			result: { tools: { name: string }[] };
+		};
+		for (const path of [
+			"/.well-known/mcp-server-card.json",
+			"/.well-known/mcp/server-card.json",
+		]) {
+			const res = await app.request(path);
+			expect(res.status).toBe(200);
+			const card = (await res.json()) as {
+				remotes: { url: string }[];
+				tools: { name: string }[];
+			};
+			expect(card.remotes[0]?.url).toBe("https://tool.test/mcp");
+			expect(card.tools.map((t) => t.name)).toEqual(
+				listed.result.tools.map((t) => t.name),
+			);
+		}
+	});
+});
+
 describe("pages", () => {
 	it("serves the home page with a policy that allows no scripts", async () => {
 		const res = await app.request("/");
