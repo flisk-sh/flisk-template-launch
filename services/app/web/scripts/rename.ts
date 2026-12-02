@@ -4,6 +4,7 @@
 // brand/*.svg and run `bun run icons`.
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 
 const { values } = parseArgs({
@@ -29,7 +30,7 @@ const FROM = {
 	slug: "flisk-template-launch",
 };
 
-const root = new URL("../../../../", import.meta.url).pathname;
+const root = fileURLToPath(new URL("../../../../", import.meta.url));
 /** Each file with the replacements it gets, in order: the full repository before its last part alone. */
 const FILES: Record<string, [string, string][]> = {
 	"services/app/web/src/site.ts": [
@@ -74,6 +75,21 @@ for (const [file, swaps] of Object.entries(FILES)) {
 	writeFileSync(path, text);
 	console.log(`updated ${file}`);
 }
+
+const format = Bun.spawnSync(
+	[
+		process.execPath,
+		"x",
+		"--no-install",
+		"biome",
+		"format",
+		"--write",
+		"src/site.ts",
+	],
+	{ cwd: join(import.meta.dir, ".."), stdout: "inherit", stderr: "inherit" },
+);
+if (format.exitCode !== 0) process.exit(format.exitCode);
+
 console.log(
 	"\nNext: edit tagline, description and faq in src/site.ts, swap src/contrast.ts for your tool, then `bun run icons`.",
 );
