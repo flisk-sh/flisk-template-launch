@@ -1,7 +1,7 @@
 # Flisk launch template
 
 A small, free web tool you can put on Product Hunt this week. It is **one service, no database, no API keys**, with the
-SEO, icons and launch kit already done. Built and run locally with [Flisk](https://github.com/flisk-sh/flisk), hosted
+SEO, icons and launch kit already done. Built and run locally with [Flisk](https://github.com/flisk-sh/flisk-cli), hosted
 for free on Render.
 
 The example tool is **Contrast**: put two colors in the address (`/1d1c1a/fbfaf7`) and get the WCAG contrast ratio,
@@ -63,7 +63,7 @@ from `src/guard.ts` to cap and cache the work.
 
 ## Run it
 
-With Flisk (Docker, Tilt and the [Flisk CLI](https://github.com/flisk-sh/flisk)):
+With Flisk (Docker, Tilt and the [Flisk CLI](https://github.com/flisk-sh/flisk-cli)):
 
 ```bash
 flisk up
