@@ -110,6 +110,18 @@ async function handleOne(message: JsonRpcRequest): Promise<unknown> {
 	if (id === undefined || id === null) return undefined;
 	const ok = (result: unknown) => ({ jsonrpc: "2.0", id, result });
 	switch (method) {
+		case "server/discover":
+			return ok({
+				resultType: "complete",
+				supportedVersions: ["2026-07-28", "2025-06-18", "2025-03-26"],
+				capabilities: { tools: { listChanged: false } },
+				serverInfo: {
+					name: SITE.name.toLowerCase(),
+					title: SITE.name,
+					version: "1.0.0",
+				},
+				instructions: SITE.description,
+			});
 		case "initialize": {
 			const asked = String(params.protocolVersion ?? "");
 			return ok({
