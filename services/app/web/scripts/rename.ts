@@ -28,6 +28,8 @@ const FROM = {
 	domain: "your-tool.example.com",
 	repo: "flisk-sh/flisk-template-launch",
 	slug: "flisk-template-launch",
+	/** Where the template's own demo runs: a copy must not try to deploy there. */
+	demo: "template-launch.flisk.si",
 };
 
 const root = fileURLToPath(new URL("../../../../", import.meta.url));
@@ -51,10 +53,8 @@ const FILES: Record<string, [string, string][]> = {
 		[`>${FROM.name}<`, `>${name}<`],
 		[`aria-label="${FROM.name}`, `aria-label="${name}`],
 	],
-	"render.yaml": [
-		["    # domains:\n    #   - ", "    domains:\n      - "],
-		[FROM.domain, domain],
-		[FROM.repo, repo as string],
+	"services/app/web/wrangler.toml": [
+		[FROM.demo, domain],
 		[FROM.slug, slug],
 	],
 	"DEPLOY.md": [

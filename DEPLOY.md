@@ -1,28 +1,27 @@
-# Deploy on Render (free)
+# Deploy on Cloudflare Workers (free)
 
-One Render web service on the free plan, from [`render.yaml`](render.yaml) and the root [`Dockerfile`](Dockerfile).
-Nothing to sign up for besides Render: no database, no keys.
+One Worker on the free plan, from [`services/app/web/wrangler.toml`](services/app/web/wrangler.toml). No database, no keys, and it
+never sleeps. Why not a server: [ADR-0001](docs/adr/0001-run-on-a-cloudflare-worker.md).
 
-## 1. Create the service
+## 1. Put it online
 
-1. https://dashboard.render.com → **New → Blueprint** → `flisk-sh/flisk-template-launch`, branch `main`.
-2. Render lists one service on the **Free** plan. Apply.
-3. Set `PUBLIC_URL` to the address it got (`https://<name>.onrender.com/`) or to your own domain.
+Run `bun run rename` first ([README](README.md#make-it-yours)): it puts your name and domain in `wrangler.toml`. Then:
 
-The free plan sleeps after 15 minutes without traffic and takes about a minute to wake. On launch day, upgrade to
-Starter for the day, or keep it awake.
+```bash
+cd services/app/web
+bunx wrangler@4 login
+bunx wrangler@4 deploy
+```
 
-## 2. Your own domain (optional)
+- **Your domain is in the same Cloudflare account:** Cloudflare creates the DNS record and the certificate.
+- **No domain there yet:** delete `routes` and `PUBLIC_URL` from `wrangler.toml` first. The Worker gets a `workers.dev` address.
 
-`bun run rename --domain …` uncomments `domains` in `render.yaml` and sets `PUBLIC_URL`. Then:
+The free plan allows 100,000 requests a day for all Workers in the account.
 
-1. Render → the service → **Settings → Custom Domains** shows the CNAME target (`<service>.onrender.com`).
-2. Your DNS (Cloudflare: **DNS → Add record**): `CNAME`, the subdomain, that target, proxy **DNS only**.
-3. Wait for Render to issue the certificate.
+## 2. A container instead (optional)
 
-Without a payment method on file, Render allows two custom domains per workspace; the Blueprint sync fails on a
-third. If you put Cloudflare's proxy in front instead, set `TRUST_PROXY=cloudflare` and accept traffic from
-Cloudflare only.
+The root [`Dockerfile`](Dockerfile) runs on any container host. Set `PUBLIC_URL` to your address, and `TRUST_PROXY` to
+`last-forwarded` when one trusted proxy sits in front.
 
 ## 3. Check it
 

@@ -18,7 +18,12 @@ test.each([
 	const web = join(root, "services", "app", "web");
 	const source = join(import.meta.dir, "..");
 	try {
-		for (const file of ["biome.json", "src/site.ts", "scripts/rename.ts"]) {
+		for (const file of [
+			"biome.json",
+			"src/site.ts",
+			"scripts/rename.ts",
+			"wrangler.toml",
+		]) {
 			const target = join(web, file);
 			mkdirSync(dirname(target), { recursive: true });
 			writeFileSync(
@@ -51,6 +56,11 @@ test.each([
 		);
 		expect(rename.exitCode, rename.stderr.toString()).toBe(0);
 		expect(readFileSync(join(web, "src/site.ts"), "utf8")).toContain(repo);
+		const wrangler = readFileSync(join(web, "wrangler.toml"), "utf8");
+		expect(wrangler).toContain(`name = "${repo.split("/")[1]}"`);
+		expect(wrangler).toContain('PUBLIC_URL = "https://acme.example.com/"');
+		expect(wrangler).toContain('pattern = "acme.example.com"');
+		expect(wrangler).not.toContain("flisk.si");
 		const lint = Bun.spawnSync(
 			[process.execPath, "x", "--no-install", "biome", "check", "src/site.ts"],
 			{ cwd: web },
