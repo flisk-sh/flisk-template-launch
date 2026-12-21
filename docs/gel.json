@@ -83,5 +83,8 @@
     "shared-files": "report"
   },
   "status": "active",
-  "owner": "@odykyi"
+  "owner": "@odykyi",
+  "mcp_server": {
+    "url": "https://template-launch.flisk.si/mcp"
+  }
 }
