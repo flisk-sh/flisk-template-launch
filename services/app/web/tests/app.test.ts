@@ -198,6 +198,31 @@ describe("API, badge and MCP", () => {
 	});
 });
 
+describe("MCP request bodies (hono 5 request body handling)", () => {
+	const post = (body: string) =>
+		app.request("/mcp", {
+			method: "POST",
+			headers: { "content-type": "application/json" },
+			body,
+		});
+
+	it("answers JSON-RPC -32700 with 400 for a body that is not JSON", async () => {
+		const res = await post("{not json");
+		expect(res.status).toBe(400);
+		expect(((await res.json()) as { error: { code: number } }).error.code).toBe(
+			-32700,
+		);
+	});
+
+	it("answers -32700 for an empty body and still reads a valid one afterwards", async () => {
+		expect((await post("")).status).toBe(400);
+		const ok = await post(
+			JSON.stringify({ jsonrpc: "2.0", id: 9, method: "tools/list" }),
+		);
+		expect(ok.status).toBe(200);
+	});
+});
+
 describe("guards", () => {
 	it("counts hits per window", () => {
 		let t = 0;
