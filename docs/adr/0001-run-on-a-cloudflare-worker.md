@@ -1,6 +1,6 @@
 # ADR-0001: The template runs on a Cloudflare Worker, not Render
 
-- Status: Proposed
+- Status: Accepted
 - Date: 2026-12-21
 
 ## Context
