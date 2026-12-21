@@ -23,4 +23,4 @@ Keep keys in `.env` or `.dev.vars`. Both are gitignored and unreadable to Claude
 
 ## Deploys
 
-A merge to `main` deploys: `render.yaml` has `autoDeploy: true`. Run `bun run check` first, and do not merge or push to `main` without the owner's go-ahead. Copies that deploy as a Cloudflare Worker use `wrangler deploy`, which also needs the owner's go-ahead.
+A merge to `main` deploys template-launch.flisk.si (`.github/workflows/deploy.yml`). Run `bun run check` first, and do not merge or push to `main` without the owner's go-ahead. A copy deploys with `wrangler deploy`, which also needs the owner's go-ahead.

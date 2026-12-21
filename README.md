@@ -2,7 +2,7 @@
 
 A small, free web tool you can put on Product Hunt this week. It is **one service, no database, no API keys**, with the
 SEO, icons and launch kit already done. Built and run locally with [Flisk](https://github.com/flisk-sh/flisk-cli), hosted
-for free on Render.
+for free on Cloudflare Workers.
 
 The example tool is **Contrast**: put two colors in the address (`/1d1c1a/fbfaf7`) and get the WCAG contrast ratio,
 AA/AAA verdicts and the nearest color that passes. Replace it with your own; everything around it stays.
@@ -25,10 +25,10 @@ same way.
 | One address per result (other spellings 301), a noindex 404 page | `src/app.ts` |
 | A JSON API, an embeddable SVG badge and an MCP server (Streamable HTTP, no key) | `src/app.ts`, `src/mcp.ts` |
 | No JavaScript at all; a Content-Security-Policy that allows none | `src/guard.ts` |
-| Rate limits per client behind Render's proxy or Cloudflare | `src/guard.ts` |
+| Rate limits per client behind Cloudflare or another proxy | `src/guard.ts` |
 | Tests that fail when a page loses its title, canonical, card or JSON-LD, or an icon goes missing | `tests/seo.test.ts` |
 | CI: typecheck, lint, tests, and the production image started and asked for its SEO files | `.github/workflows/ci.yml` |
-| Free hosting: one Render web service | `render.yaml`, `Dockerfile`, [DEPLOY.md](DEPLOY.md) |
+| Free hosting that never sleeps: one Cloudflare Worker, or any container host | `wrangler.toml`, `Dockerfile`, [DEPLOY.md](DEPLOY.md) |
 | A how-it-works film in the look of the Flisk promos, made from screenshots of your running site: autoplaying on the home page (MP4 with byte ranges, a still for reduced motion) and a GIF for the README | `video/film.json` → `bun video/shots.ts && bun video/render.ts` |
 | Product Hunt kit: ICE scoring, taglines, gallery, first comment, checklist | [LAUNCH.md](LAUNCH.md) |
 | Where AI users look: the connector, plugin, MCP registries and GitHub Marketplace steps, and what went wrong for us | [docs/DIRECTORIES.md](docs/DIRECTORIES.md) |
@@ -82,7 +82,7 @@ cd services/app/web && bun install && bun run dev
 ## Settings
 
 All optional. `PORT`, `PUBLIC_URL` (the address people use, for canonical links and the card; set it online),
-`TRUST_PROXY` (`none`, `last-forwarded` on Render, `cloudflare`) and `CALLS_PER_MINUTE` (API and MCP, 120).
+`TRUST_PROXY` (`none`, `last-forwarded` behind one trusted proxy, `cloudflare`) and `CALLS_PER_MINUTE` (API and MCP, 120).
 
 ## Checks
 

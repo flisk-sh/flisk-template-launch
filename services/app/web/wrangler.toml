@@ -1,0 +1,21 @@
+# The app as a Cloudflare Worker (docs/adr/0001-run-on-a-cloudflare-worker.md). Deploy: bunx wrangler@4 deploy
+# `bun run rename` puts your name and domain here.
+name = "flisk-template-launch"
+main = "src/worker.ts"
+compatibility_date = "2026-10-01"
+# The icons and the video are decoded with Buffer.
+compatibility_flags = ["nodejs_compat"]
+# Your domain must be in the same Cloudflare account; Cloudflare creates the DNS record. No domain yet? Delete this line and
+# PUBLIC_URL below, and the Worker gets a workers.dev address.
+routes = [{ pattern = "template-launch.flisk.si", custom_domain = true }]
+
+[observability]
+enabled = true
+
+# `wrangler dev` otherwise gives the Worker the domain above over http, and src/worker.ts would send you to the live site.
+[dev]
+host = "localhost"
+
+[vars]
+PUBLIC_URL = "https://template-launch.flisk.si/"
+TRUST_PROXY = "cloudflare"

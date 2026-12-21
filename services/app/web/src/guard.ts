@@ -35,7 +35,7 @@ export class RateLimiter {
 
 /**
  * Which proxy header names the client: `none` (direct; the socket address), `last-forwarded` (one trusted proxy that
- * appends to X-Forwarded-For, such as Render: the last entry is the address it saw, while earlier ones are whatever the
+ * appends to X-Forwarded-For: the last entry is the address it saw, while earlier ones are whatever the
  * client sent), or `cloudflare` (CF-Connecting-IP, only safe when the origin accepts traffic from Cloudflare alone).
  */
 export type ProxyMode = "none" | "last-forwarded" | "cloudflare";
