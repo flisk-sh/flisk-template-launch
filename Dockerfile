@@ -1,6 +1,6 @@
 # Production image (Fly, Railway or any container host; the default is a Worker, see DEPLOY.md). `flisk up` does not use this file: locally, Flisk
 # builds its own image from services/app/web/service.json.
-FROM oven/bun:1.4-slim
+FROM oven/bun:1.5-slim
 ENV NODE_ENV=production
 WORKDIR /app
 
