@@ -1,5 +1,7 @@
 # Flisk launch template
 
+[![Deploy to Flisk Ship](https://ship.flisk.si/button.svg)](https://ship.flisk.si/deploy?url=https://github.com/flisk-sh/flisk-template-launch)
+
 A small, free web tool you can put on Product Hunt this week. It is **one service, no database, no API keys**, with the
 SEO, icons and launch kit already done. Built and run locally with [Flisk](https://github.com/flisk-sh/flisk-cli), hosted
 for free on Cloudflare Workers.
@@ -11,6 +13,8 @@ AA/AAA verdicts and the nearest color that passes. Replace it with your own; eve
 
 [Citable](https://github.com/flisk-sh/citable) and [Helpdock](https://github.com/flisk-sh/helpdock) are built the
 same way.
+
+**Deploy to Flisk Ship** puts it on a public address, on your own free account at a provider. It sleeps when nobody visits. For your launch, use the free host that never sleeps in [DEPLOY.md](DEPLOY.md).
 
 ## What is already done
 
